@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare a resume with a job description privately in your browser.">
+  <title>Matchboard — Resume Match Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="analyzer.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">▥</span><span>Matchboard</span></div>
+    <span class="privacy"><span class="dot"></span> Private workspace</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow">RESUME TOOLKIT</div>
+      <h1>Resume Match Analyzer</h1>
+      <p>Compare your resume with a job description and discover where to improve your alignment.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="section-heading"><div><div class="eyebrow">01 / INPUT</div><h2 id="input-title">Your documents</h2></div><button id="sample" class="text-button" type="button">Load example</button></div>
+        <div class="field">
+          <div class="field-heading"><label for="resume">Resume</label><span id="resume-count" class="count">0 words</span></div>
+          <textarea id="resume" placeholder="Paste your resume text here…" spellcheck="true"></textarea>
+          <div class="file-row"><label class="file-button" for="resume-file">Import .txt</label><input id="resume-file" type="file" accept=".txt,text/plain" class="file-input"><span id="resume-file-name" class="file-name"></span></div>
+        </div>
+        <div class="field">
+          <div class="field-heading"><label for="job">Job description</label><span id="job-count" class="count">0 words</span></div>
+          <textarea id="job" placeholder="Paste the job description here…" spellcheck="true"></textarea>
+          <div class="file-row"><label class="file-button" for="job-file">Import .txt</label><input id="job-file" type="file" accept=".txt,text/plain" class="file-input"><span id="job-file-name" class="file-name"></span></div>
+        </div>
+        <div class="actions"><button id="analyze" class="primary" type="button">Analyze match <span aria-hidden="true">→</span></button><button id="clear" class="secondary" type="button">Clear</button></div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel results-panel" aria-labelledby="results-title">
+        <div class="section-heading"><div><div class="eyebrow">02 / RESULTS</div><h2 id="results-title">Match overview</h2></div><button id="download" class="text-button" type="button" disabled>Save report</button></div>
+        <div id="empty" class="empty"><div class="empty-icon" aria-hidden="true">◎</div><h3>Your analysis will appear here</h3><p>Add both documents and select Analyze match to see your results.</p></div>
+        <div id="results" hidden>
+          <div class="score-card"><div id="ring" class="ring" role="img" aria-label="Match score"><div class="ring-inner"><strong id="score">0%</strong><span>match</span></div></div><div><div class="eyebrow">KEYWORD COVERAGE</div><h3 id="rating"></h3><p id="summary"></p></div></div>
+          <div class="result-group"><h3><span class="indicator good"></span> Matched terms <span id="matched-count" class="badge"></span></h3><div id="matched" class="chips"></div></div>
+          <div class="result-group"><h3><span class="indicator missing"></span> Missing terms <span id="missing-count" class="badge"></span></h3><div id="missing" class="chips"></div></div>
+          <div class="advice"><h3>Next steps</h3><ul id="advice-list"></ul></div>
+        </div>
+        <p class="footnote">Analysis runs locally in your browser. Scores estimate keyword overlap and do not predict hiring decisions.</p>
+      </section>
+    </div>
+  </main>
+  <footer>Matchboard <span>·</span> Local resume analysis</footer>
+</body>
+</html>

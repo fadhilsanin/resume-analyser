@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light;
+  --ink: #17243b;
+  --muted: #58677d;
+  --accent: #5145cc;
+  --line: #dce2ed;
+  --surface: #fff;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #f3f5fb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 85% 0%, #e7e5ff 0, transparent 38%), #f3f5fb; }
+button, textarea { font: inherit; }
+button, .file-button { cursor: pointer; }
+button:focus-visible, textarea:focus-visible, .file-input:focus-visible + label { outline: 3px solid #8278ef; outline-offset: 3px; }
+.topbar { height: 68px; padding: 0 max(5%, calc((100% - 1200px)/2)); display: flex; align-items: center; justify-content: space-between; background: #fff9; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 750; letter-spacing: -.05em; }
+.brand-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: white; font-size: 23px; }
+.privacy { display: flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 600; color: #386456; background: #e6f5ed; padding: 7px 12px; border-radius: 30px; }
+.dot { width: 8px; height: 8px; background: #26865c; border-radius: 50%; }
+main { max-width: 1200px; margin: auto; padding: 42px 24px 20px; }
+.intro { margin-bottom: 30px; }
+.eyebrow { font-size: .69rem; font-weight: 750; letter-spacing: .15em; color: var(--accent); }
+h1, h2, h3, p { margin: 0; }
+h1 { margin: 8px 0; font-size: clamp(2rem, 4.7vw, 3.45rem); line-height: 1.1; letter-spacing: -.06em; }
+.intro p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+.workspace { display: grid; grid-template-columns: 1.06fr .94fr; gap: 22px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 25px; box-shadow: 0 8px 28px #24365a0a; min-width: 0; }
+.section-heading, .field-heading, .actions, .file-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.section-heading { margin-bottom: 24px; }
+h2 { font-size: 1.55rem; letter-spacing: -.045em; margin-top: 4px; }
+.text-button { border: 0; background: #efedff; color: #4438b2; font-weight: 650; font-size: .8rem; padding: 9px 12px; border-radius: 9px; white-space: nowrap; }
+button:disabled { opacity: .48; cursor: default; }
+.field { margin-bottom: 20px; }
+.field-heading { margin-bottom: 8px; }
+.field-heading label { font-weight: 680; }
+.count, .file-name { color: var(--muted); font-size: .76rem; overflow-wrap: anywhere; }
+textarea { width: 100%; min-height: 155px; resize: vertical; border: 1px solid #cdd5e3; border-radius: 12px; background: #f9faff; padding: 13px; line-height: 1.55; color: var(--ink); }
+textarea::placeholder { color: #68768a; }
+.file-row { justify-content: flex-start; margin-top: 7px; }
+.file-button, .secondary { border: 1px solid var(--line); background: white; color: var(--muted); border-radius: 8px; padding: 6px 10px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.file-input { width: 1px; height: 1px; opacity: 0; position: absolute; }
+.file-row:focus-within .file-button { outline: 3px solid #8278ef; outline-offset: 2px; }
+.actions { justify-content: flex-start; }
+.primary { border: 0; background: var(--accent); color: white; border-radius: 11px; padding: 12px 18px; font-weight: 700; }
+.primary:hover { background: #4034b4; }
+.primary span { margin-left: 8px; }
+.secondary { padding: 11px 15px; font-size: .9rem; }
+.message { color: #8d3c24; font-size: .85rem; margin-top: 10px; }
+.message:empty { display: none; }
+.empty { min-height: 286px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 1px dashed #cdd5e3; background: #f9faff; border-radius: 15px; padding: 20px; }
+.empty-icon { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; background: #eae7ff; color: var(--accent); font-size: 36px; margin-bottom: 14px; }
+h3 { font-size: 1.04rem; letter-spacing: -.02em; }
+.empty p, .score-card p { margin-top: 8px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+.footnote { margin-top: 20px; color: var(--muted); font-size: .75rem; line-height: 1.55; }
+.score-card { display: flex; align-items: center; gap: 18px; background: #f3f1ff; border-radius: 15px; padding: 17px; }
+.ring { --progress: 0%; width: 100px; height: 100px; flex: 0 0 100px; border-radius: 50%; background: conic-gradient(var(--accent) var(--progress), #dedcf3 0); display: grid; place-items: center; }
+.ring-inner { width: 82px; height: 82px; border-radius: 50%; background: #f3f1ff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring strong { font-size: 1.6rem; letter-spacing: -.06em; }
+.ring span { font-size: .7rem; color: var(--muted); }
+.score-card h3 { margin-top: 4px; }
+.result-group, .advice { margin-top: 22px; }
+.indicator { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+.good { background: #25845b; }
+.missing { background: #bc7224; }
+.badge { font-size: .75rem; color: var(--muted); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.chip { border-radius: 20px; padding: 5px 10px; font-size: .78rem; font-weight: 600; background: #e6f5ed; color: #226244; }
+.chip.absent { background: #fff1df; color: #864b12; }
+.advice { background: #f7f8fc; border: 1px solid var(--line); border-radius: 13px; padding: 15px; }
+.advice ul { padding-left: 19px; margin: 8px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+footer { text-align: center; color: var(--muted); font-size: .75rem; padding: 14px 20px 25px; }
+footer span { padding: 0 4px; }
+[hidden] { display: none !important; }
+@media (max-width: 800px) {
+  .workspace { grid-template-columns: 1fr; }
+  main { padding: 28px 16px 16px; }
+  .panel { padding: 19px; }
+}
+@media (max-width: 380px) {
+  .privacy { font-size: .68rem; padding: 6px; }
+  .score-card { flex-direction: column; align-items: flex-start; }
+}
